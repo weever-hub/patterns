@@ -1,0 +1,11 @@
+# Build artifacts
+bin/
+*.o
+*.a
+# Temp / debug
+*.d
+# Editor junk
+.DS_Store
+*.swp
+# Sanitizer logs etc.
+*.log
