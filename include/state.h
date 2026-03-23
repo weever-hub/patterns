@@ -1,5 +1,5 @@
-#ifndef TRAFFIC_H
-#define TRAFFIC_H
+#ifndef STATE_H
+#define STATE_H
 
 typedef enum Colour {
     green,
@@ -26,6 +26,5 @@ void defaultGreen(LightStatePtr state);
 void defaultAmberToGreen(LightStatePtr state);
 void defaultAmberToRed(LightStatePtr state);
 void defaultRed(LightStatePtr state);
-void clear_screen();
 
 #endif

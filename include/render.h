@@ -1,5 +1,5 @@
-#ifndef LIGHTS_H
-#define LIGHTS_H
+#ifndef RENDER_H
+#define RENDER_H
 
 // GREEN (keep what works)
 #define GREEN_ON \
@@ -46,8 +46,9 @@
     "\033[48;5;88m        \033[0m\n" \
     "\033[0m"
 
-void greenLight();
-void redLight();
-void amberLight();
+void render(int n, ...);
+// void greenLight();
+// void redLight();
+// void amberLight();
 
 #endif

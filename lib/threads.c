@@ -3,35 +3,28 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include "threads.h"
-#include "traffic.h"
-#include "lights.h"
-
-
+#include "state.h"
+#include "render.h"
 
 static void* lightsThread(void *args) {
 
-    pthread_mutex_t functionLock = PTHREAD_MUTEX_INITIALIZER;
-    pthread_mutex_lock(&functionLock);
+    // pthread_mutex_t functionLock = PTHREAD_MUTEX_INITIALIZER;
+    // pthread_mutex_lock(&functionLock);
     ThreadArgs *ta = (ThreadArgs*)args;
 
     LightStatePtr *members = (LightStatePtr*)ta->members;
     
     for (int i = 0; i < TRAFFIC; i++) {
         
-        for (int j = 0; j < ta->size; j++) {
-            
+        for (int j = 0; j < ta->size; j++) {     
             
             LightStatePtr st = members[j];
             st->change(st);
-            pthread_mutex_unlock(&functionLock);
+            
         }
-        sleep(2);
-        clear_screen();
-        
-        // if (st->name == "t2") clear_screen();
     }
-    
     free(ta);
+    // pthread_mutex_unlock(&functionLock);
     return NULL;
 }
 

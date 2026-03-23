@@ -1,13 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "traffic.h"
-#include "lights.h"
+#include "state.h"
 
-void clear_screen() {
-    printf("\x1b[2J");
-    printf("\x1b[H");
-}
 
 //Helper function that changes state
 static void changeState(LightStatePtr state,
@@ -16,25 +11,6 @@ static void changeState(LightStatePtr state,
 {
     state->current = colour;
     state->change = next;
-    
-    printf("Light %s\n", 
-           state->name);
-
-    static void (*light[])() = {greenLight,
-                                amberLight,
-                                redLight};
-
-    light[state->current](); 
-
-    static const char* strings[] = {
-        [green] = "Green",
-        [amber] = "Amber",
-        [red] = "Red"
-    };
-
-    printf("%s\n\n", strings[state->current]);
-
-    //sleep(2);
 
 }
 
